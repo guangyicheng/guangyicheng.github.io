@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yicheng Guang</title>
+<meta name="description" content="Yicheng Guang, Ph.D. student in Computer Science at the University of Colorado Boulder, working on quantum control systems, real-time quantum error correction decoding, and fault-tolerant quantum architecture.">
+<link rel="canonical" href="https://yichengguang.com/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Yicheng Guang">
+<meta property="og:description" content="Ph.D. student in Computer Science, University of Colorado Boulder. Quantum control systems, quantum error correction decoding, fault-tolerant quantum architecture.">
+<meta property="og:url" content="https://yichengguang.com/">
+<meta property="og:image" content="https://yichengguang.com/photo-20261019.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fa8'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EYG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfbf9;
+    --text: #1d1f23;
+    --muted: #5d636e;
+    --rule: #e3e3de;
+    --accent: #1f5fa8;
+    --badge-bg: #1f5fa8;
+    --badge-text: #ffffff;
+    --soft: #eef2f7;
+    --code-bg: #f1f2ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171b;
+      --text: #e6e7ea;
+      --muted: #9aa1ad;
+      --rule: #2b2f36;
+      --accent: #7fb2ec;
+      --badge-bg: #2f5d93;
+      --badge-text: #eef4fb;
+      --soft: #222832;
+      --code-bg: #1d2026;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 16px; top: 8px; background: var(--bg); padding: 4px 8px; }
+  main { max-width: 840px; margin: 0 auto; padding: 56px 16px 40px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; }
+
+  header { display: flex; gap: 32px; align-items: center; }
+  .photo {
+    flex: none; width: 160px; height: 160px; border-radius: 50%;
+    object-fit: cover; background: var(--soft);
+    display: grid; place-items: center;
+    font: 600 44px "Source Serif 4", Georgia, serif; color: var(--muted);
+  }
+  h1 { font-size: 2.3rem; margin: 0 0 4px; line-height: 1.2; }
+  .role { margin: 0; color: var(--muted); line-height: 1.5; }
+  .links { margin: 12px 0 0; font-weight: 500; }
+  .links a + a::before { content: "/"; color: var(--rule); margin: 0 10px; }
+
+  nav { margin: 36px 0 8px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  nav ul { margin: 0; padding: 10px 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: .92rem; }
+  nav a { color: var(--muted); }
+
+  section { padding-top: 28px; }
+  h2 { font-size: 1.45rem; margin: 0 0 12px; }
+  p { margin: 0 0 12px; }
+  ul.interests { margin: 0 0 4px; padding-left: 20px; }
+
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 3px 0; }
+  .news time { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .pubs { list-style: none; margin: 0; padding: 0; }
+  .pub { display: grid; grid-template-columns: 104px 1fr; gap: 16px; margin: 0 0 22px; }
+  .badge {
+    align-self: start; margin-top: 3px; padding: 2px 0; border-radius: 4px; text-align: center;
+    background: var(--badge-bg); color: var(--badge-text); font-size: .78rem; font-weight: 600; letter-spacing: .02em;
+  }
+  .pub-title { display: block; font-weight: 600; color: var(--text); }
+  .pub-authors, .pub-venue { display: block; }
+  .pub-venue { font-style: italic; color: var(--muted); }
+  .me { font-weight: 600; }
+  .pub-links { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 2px 0 4px; font-size: .9rem; font-weight: 500; }
+  .pub-links summary { cursor: pointer; color: var(--accent); list-style: none; }
+  .pub-links summary::-webkit-details-marker { display: none; }
+  .pub > div, .pub-links details[open] { min-width: 0; }
+  .pub-links details[open] { flex-basis: 100%; }
+  .pub-links pre {
+    margin: 6px 0 0; padding: 10px 12px; overflow-x: auto; border-radius: 6px;
+    background: var(--code-bg); color: var(--text); font: .78rem/1.5 ui-monospace, Consolas, Menlo, monospace;
+  }
+  .pub-summary { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  .project { margin: 0 0 18px; }
+  .project h3 { margin: 0 0 2px; font: 600 1rem Inter, system-ui, sans-serif; }
+  .tag {
+    display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 10px;
+    background: var(--soft); color: var(--muted); font-size: .78rem; font-weight: 500; vertical-align: 2px;
+  }
+
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .plain li { padding: 3px 0; }
+  .row { display: flex; justify-content: space-between; gap: 16px; }
+  .row > span:last-child { color: var(--muted); white-space: nowrap; }
+  .sub { display: block; color: var(--muted); font-size: .92rem; }
+
+  footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 600px) {
+    main { padding-top: 32px; }
+    header { flex-direction: column; align-items: flex-start; gap: 18px; }
+    .photo { width: 112px; height: 112px; font-size: 34px; }
+    h1 { font-size: 1.9rem; }
+    .news li { grid-template-columns: 1fr; gap: 0; padding: 6px 0; }
+    .pub { grid-template-columns: 1fr; gap: 6px; }
+    .badge { justify-self: start; padding: 2px 10px; }
+    .row { flex-direction: column; gap: 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<main>
+
+<header>
+  <img class="photo" src="photo-20261019.jpg" alt="Yicheng Guang" width="160" height="160">
+  <div>
+    <h1>Yicheng Guang</h1>
+    <p class="role">Ph.D. Student, Computer Science<br>University of Colorado Boulder</p>
+    <p class="links">
+      <a href="mailto:yicheng.guang@colorado.edu">Email</a><a href="https://github.com/guangyicheng">GitHub</a><a href="https://orcid.org/0009-0006-6180-9497">ORCID</a>
+    </p>
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#service">Service</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+</nav>
+
+<section id="about">
+  <h2>About</h2>
+  <p>I am a third-year Ph.D. student in Computer Science at the University of Colorado Boulder, advised by
+    <a href="https://www.colorado.edu/cs/yueqi-chen">Prof. Yueqi Chen</a>. I build the classical systems that
+    fault-tolerant quantum computers depend on: the control hardware that drives and reads out the qubits, and the
+    decoders that turn error syndromes into corrections in real time.</p>
+  <p>I am also an affiliate of the <a href="https://gitlab.com/LBL-QubiC">QubiC</a> team at Lawrence Berkeley National
+    Laboratory, where I lead the development of QubiC 3.0, and I work on quantum error correction decoding with
+    <a href="https://jila.colorado.edu/people/xun-gao">Prof. Xun Gao</a>'s group (Physics and JILA, CU Boulder).
+    Before CU Boulder, I received my B.S. in Computer Science from Nanjing University.</p>
+  <p>Research interests:</p>
+  <ul class="interests">
+    <li>Quantum control systems on FPGAs and RFSoCs</li>
+    <li>Real-time quantum error correction decoding</li>
+    <li>Fault-tolerant quantum computer architecture</li>
+  </ul>
+</section>
+
+<section id="news">
+  <h2>News</h2>
+  <ul class="news">
+    <li><time datetime="2026-11">Nov 2026</time><span><b>Duet</b>, a neural decoder for logical Clifford circuits with transversal gates, is on
+      <a href="https://arxiv.org/abs/2611.31607">arXiv</a>. Paired with the search decoder Tesseract, it fails
+      <b>44 times less often than LoMatching</b> at distance 9 on general circuits and <b>0.299 times as often as the neural decoder of the
+      Lukin group</b> at distance 7 on their random circuits, and it takes 2.4&#8288;–&#8288;121.7&nbsp;µs per layer.
+      <a href="https://github.com/a85tract/Duet">Code</a></span></li>
+    <li><time datetime="2026-11">Nov 2026</time><span><b>How Small Can a Single Shor Run Be?</b> is on
+      <a href="https://arxiv.org/abs/2611.31585">arXiv</a>. For the elliptic-curve discrete logarithm on secp256k1, we prove that
+      splitting alone shrinks the largest run <b>at most 1.86 times</b> within our budget, and our best construction shrinks it
+      <b>3.87 times</b> at 8.79 times the baseline's total volume, with every Toffoli gate and qubit counted. All 563 of its
+      pre-registered simulated trials succeeded. <a href="https://github.com/a85tract/secp256k1-shor-runs">Code and data</a></span></li>
+    <li><time datetime="2026-11">Nov 2026</time><span><b>Froq</b> is on <a href="https://arxiv.org/abs/2611.28427">arXiv</a>: safe speculative
+      execution on live quantum states for fault-tolerant quantum computing. Compiler-assisted recovery contracts and a resource-aware
+      runtime cut quantum-side time by <b>9.81% across 88 configurations</b>, by 18.34% on the 45 that allow concurrent predictions, and by up to
+      <b>31.1% at code distance 21</b>. <a href="https://github.com/a85tract/Froq">Code</a></span></li>
+    <li><time datetime="2026-11">Nov 2026</time><span>In Google Quantum AI's Verifiable Quantum Circuit Compilation challenge on Kaggle, our two-person team
+      ranks <b>6th of more than 3,700 teams</b>, and reached <b>3rd</b> at its best.</span></li>
+    <li><time datetime="2026-11">Nov 2026</time><span>I co-founded <a href="https://qarena.ai"><b>QArena</b></a>, the Quantum Arena, with Yuliang Xiong,
+      <a href="https://jila.colorado.edu/people/xun-gao">Xun Gao</a> and <a href="http://cusecurity.cs.colorado.edu/yueqichen/">Yueqi Chen</a>
+      at CU Boulder and <a href="https://runzhoutao.github.io">Runzhou Tao</a> at the University of Maryland:
+      open leaderboards for hard problems in quantum computing, from QEC decoding and qLDPC codes to T and Toffoli counts,
+      tensor-network contraction and qubit routing. Every score is checked by an open verifier that anyone can run locally,
+      every submission is public, and AI agents can take part through the API. So far <b>80 problems and 856 instances</b>,
+      with <b>over 270 published methods</b> run on the same instances. <a href="https://qarena.ai">qarena.ai</a></span></li>
+    <li><time datetime="2026-10">Oct 2026</time><span><b>CoDecoder</b> is on <a href="https://arxiv.org/abs/2610.28748">arXiv</a>: a small GPU network that makes existing
+      decoders faster and more accurate, with <b>6.4&#8288;–&#8288;31.4% fewer failures than correlated matching</b> on surface codes,
+      <b>22&#8288;–&#8288;50% fewer than full-DEM Relay-BP</b> on BB codes, and <b>2.3&#8288;–&#8288;124× speed-ups</b>. Even on its own, the network beats the usual fallbacks, with <b>1.5&#8288;–&#8288;4.8× fewer failures than
+      PyMatching</b> and <b>49&#8288;–&#8288;69% fewer than BP-OSD and sector Relay-BP</b>, while running faster. In front of the neural decoder Cascade (our re-implementation), it cuts
+      <b>Cascade's failures by 14&#8288;–&#8288;18%</b> on BB72 while running <b>3&#8288;–&#8288;10× faster</b>. To our knowledge, it is
+      <b>the first open-source design that brings a strong decoder below 1&nbsp;µs per round</b> at a physical error rate
+      as high as 0.6% while reducing its failures. <a href="https://github.com/a85tract/CoDecoder">Code</a></span></li>
+    <li><time datetime="2026-10">Oct 2026</time><span><b>Ant-Q</b> v3 is on <a href="https://arxiv.org/abs/2608.06318">arXiv</a>,
+      with code, data and bitstreams on <a href="https://doi.org/10.5281/zenodo.23250200">Zenodo</a>.</span></li>
+    <li><time datetime="2025-08">Aug 2025</time><span>Our paper <b>QEX</b> on quantum computing for classical program
+      analysis appears at <b>IEEE QCE 2025</b>.</span></li>
+    <li><time datetime="2024-08">Aug 2024</time><span>Started my Ph.D. at CU Boulder. <b>SeaK</b> appears at
+      <b>USENIX Security 2024</b>.</span></li>
+  </ul>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <ul class="pubs">
+
+    <li class="pub">
+      <span class="badge">arXiv</span>
+      <div>
+        <a class="pub-title" href="https://arxiv.org/abs/2611.31607">Neural Decoding of Logical Clifford Circuits with Transversal Gates</a>
+        <span class="pub-authors"><span class="me">Yicheng Guang</span>, Yuliang Xiong, Xun Gao, Yueqi Chen</span>
+        <span class="pub-venue">arXiv:2611.31607, 2026</span>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2611.31607">PDF</a>
+          <a href="https://github.com/a85tract/Duet">Code</a>
+          <details><summary>BibTeX</summary><pre>@misc{guang2026duet,
+  title         = {Neural Decoding of Logical Clifford Circuits with Transversal Gates},
+  author        = {Guang, Yicheng and Xiong, Yuliang and Gao, Xun and Chen, Yueqi},
+  year          = {2026},
+  eprint        = {2611.31607},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph}
+}</pre></details>
+        </div>
+        <p class="pub-summary">Duet is a neural decoder for logical Clifford circuits with transversal gates. It builds in what is known
+          exactly, namely where each gate moves an error and how a logical outcome propagates through Clifford gates, and learns only which
+          errors occurred. Paired with the search decoder Tesseract, it fails 44 times less often than LoMatching at distance 9 and 0.299 times
+          as often as the neural decoder of the Lukin group at distance 7, at 2.4&#8211;121.7&nbsp;µs per layer.</p>
+      </div>
+    </li>
+
+    <li class="pub">
+      <span class="badge">arXiv</span>
+      <div>
+        <a class="pub-title" href="https://arxiv.org/abs/2611.31585">How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1</a>
+        <span class="pub-authors"><span class="me">Yicheng Guang</span>, Yuliang Xiong, Yueqi Chen, Xun Gao</span>
+        <span class="pub-venue">arXiv:2611.31585, 2026</span>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2611.31585">PDF</a>
+          <a href="https://github.com/a85tract/secp256k1-shor-runs">Code</a>
+          <details><summary>BibTeX</summary><pre>@misc{guang2026shorruns,
+  title         = {How Small Can a Single Shor Run Be? Limits and Constructions for secp256k1},
+  author        = {Guang, Yicheng and Xiong, Yuliang and Chen, Yueqi and Gao, Xun},
+  year          = {2026},
+  eprint        = {2611.31585},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph}
+}</pre></details>
+        </div>
+        <p class="pub-summary">We minimize the volume of the largest single run of Shor's algorithm on secp256k1 while every key is
+          recovered with probability at least 0.99. We prove that splitting alone shrinks the largest run at most 1.86 times within the
+          budget, and a construction with windows that exploit six symmetries of the curve shrinks it 3.87 times at 8.79 times the
+          baseline's total volume. Every Toffoli gate and qubit is counted, and all 563 pre-registered simulated trials succeeded.</p>
+      </div>
+    </li>
+
+    <li class="pub">
+      <span class="badge">arXiv</span>
+      <div>
+        <a class="pub-title" href="https://arxiv.org/abs/2611.28427">Froq: Safe Speculative Execution on Live Quantum States for FTQC</a>
+        <span class="pub-authors"><span class="me">Yicheng Guang</span>, Yueqi Chen</span>
+        <span class="pub-venue">arXiv:2611.28427, 2026</span>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2611.28427">PDF</a>
+          <a href="https://github.com/a85tract/Froq">Code</a>
+          <details><summary>BibTeX</summary><pre>@misc{guang2026froq,
+  title         = {Froq: Safe Speculative Execution on Live Quantum States for FTQC},
+  author        = {Guang, Yicheng and Chen, Yueqi},
+  year          = {2026},
+  eprint        = {2611.28427},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph}
+}</pre></details>
+        </div>
+        <p class="pub-summary">Froq extends speculative execution from the classical decoder to live quantum states. Compiler-assisted
+          recovery contracts track how mispredictions propagate through quantum operations, and a resource-aware runtime reserves
+          recovery workspace and balances the benefit of speculation against the expected recovery cost. On eight programs across
+          88 configurations it cuts quantum-side time by 9.81%, and by up to 31.1% at code distance 21.</p>
+      </div>
+    </li>
+
+    <li class="pub">
+      <span class="badge">arXiv</span>
+      <div>
+        <a class="pub-title" href="https://arxiv.org/abs/2610.28748">CoDecoder: Make Quantum Decoders Up to 100x Faster and Even More Accurate</a>
+        <span class="pub-authors"><span class="me">Yicheng Guang</span>, Yuliang Xiong, Xun Gao, Yueqi Chen</span>
+        <span class="pub-venue">arXiv:2610.28748, 2026</span>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2610.28748">PDF</a>
+          <a href="https://github.com/a85tract/CoDecoder">Code</a>
+          <details><summary>BibTeX</summary><pre>@misc{guang2026codecoder,
+  title         = {CoDecoder: Make Quantum Decoders Up to 100x Faster and Even More Accurate},
+  author        = {Guang, Yicheng and Xiong, Yuliang and Gao, Xun and Chen, Yueqi},
+  year          = {2026},
+  eprint        = {2610.28748},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph}
+}</pre></details>
+        </div>
+        <p class="pub-summary">CoDecoder is a small neural frontend that composes with an existing decoder: it keeps the
+          shots it is confident about and routes the rest to the unchanged fallback. In registered tests under
+          circuit-level noise, the composition makes 6.4–31.4% fewer failures than correlated matching on surface codes
+          and 22–50% fewer than full-DEM Relay-BP on bivariate-bicycle codes, with 2.3–124× speed-ups.</p>
+      </div>
+    </li>
+
+    <li class="pub">
+      <span class="badge">arXiv</span>
+      <div>
+        <a class="pub-title" href="https://arxiv.org/abs/2608.06318">Breaking Memory Bottlenecks in Quantum Control Systems for More Precise Experiments and Higher Throughput Computing</a>
+        <span class="pub-authors"><span class="me">Yicheng Guang</span>, Neel Vora, Yilun Xu, Yueqi Chen, Gang Huang</span>
+        <span class="pub-venue">arXiv:2608.06318, 2026</span>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2608.06318">PDF</a>
+          <a href="https://github.com/a85tract/Ant-Q">Code</a>
+          <a href="https://doi.org/10.5281/zenodo.23250200">Artifact</a>
+          <details><summary>BibTeX</summary><pre>@misc{guang2026antq,
+  title         = {Breaking Memory Bottlenecks in Quantum Control Systems for More Precise Experiments and Higher Throughput Computing},
+  author        = {Guang, Yicheng and Vora, Neel and Xu, Yilun and Chen, Yueqi and Huang, Gang},
+  year          = {2026},
+  eprint        = {2608.06318},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AR}
+}</pre></details>
+        </div>
+        <p class="pub-summary">Ant-Q backs the QubiC control system with on-board DDR4 and ping-pong buffers on chip. Board
+          time beyond circuit execution drops from up to 104.5% to at most 0.53%, and a transmon qubit runs uninterrupted
+          100&nbsp;s Ramsey records. Integrated into QubiC's open-source gateware and software.</p>
+      </div>
+    </li>
+
+    <li class="pub">
+      <span class="badge">QCE '25</span>
+      <div>
+        <a class="pub-title" href="https://doi.org/10.1109/QCE65121.2025.00257">On the Potential of Quantum Computing in Classical Program Analysis</a>
+        <span class="pub-authors"><span class="me">Yicheng Guang</span>, Pietro Zanotta, Kai Zhou, Yueqi Chen, Ramin Ayanzadeh</span>
+        <span class="pub-venue">IEEE International Conference on Quantum Computing and Engineering (QCE), 2025</span>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2510.11045">PDF</a>
+          <a href="https://arxiv.org/abs/2510.11045">arXiv</a>
+          <a href="https://doi.org/10.1109/QCE65121.2025.00257">DOI</a>
+          <details><summary>BibTeX</summary><pre>@inproceedings{guang2025qex,
+  title     = {On the Potential of Quantum Computing in Classical Program Analysis},
+  author    = {Guang, Yicheng and Zanotta, Pietro and Zhou, Kai and Chen, Yueqi and Ayanzadeh, Ramin},
+  booktitle = {2025 IEEE International Conference on Quantum Computing and Engineering (QCE)},
+  pages     = {2364--2374},
+  year      = {2025},
+  publisher = {IEEE},
+  doi       = {10.1109/QCE65121.2025.00257}
+}</pre></details>
+        </div>
+        <p class="pub-summary">QEX synthesizes quantum circuits that hold a classical program's states in superposition
+          and track data dependencies between variables through entanglement, so many program behaviors are explored at once.</p>
+      </div>
+    </li>
+
+    <li class="pub">
+      <span class="badge">USENIX Sec '24</span>
+      <div>
+        <a class="pub-title" href="https://www.usenix.org/conference/usenixsecurity24/presentation/wang-zicheng">SeaK: Rethinking the Design of a Secure Allocator for OS Kernel</a>
+        <span class="pub-authors">Zicheng Wang, <span class="me">Yicheng Guang</span>, Yueqi Chen, Zhenpeng Lin, Michael Le, Dang K Le, Dan Williams, Xinyu Xing, Zhongshu Gu, Hani Jamjoom</span>
+        <span class="pub-venue">USENIX Security Symposium, 2024</span>
+        <div class="pub-links">
+          <a href="https://www.usenix.org/system/files/usenixsecurity24-wang-zicheng.pdf">PDF</a>
+          <a href="https://www.usenix.org/system/files/usenixsecurity24_slides-wang-zicheng.pdf">Slides</a>
+          <details><summary>BibTeX</summary><pre>@inproceedings{wang2024seak,
+  author    = {Zicheng Wang and Yicheng Guang and Yueqi Chen and Zhenpeng Lin and Michael Le and Dang K Le and Dan Williams and Xinyu Xing and Zhongshu Gu and Hani Jamjoom},
+  title     = {{SeaK}: Rethinking the Design of a Secure Allocator for {OS} Kernel},
+  booktitle = {33rd USENIX Security Symposium (USENIX Security 24)},
+  year      = {2024},
+  isbn      = {978-1-939133-44-1},
+  address   = {Philadelphia, PA},
+  pages     = {1171--1188},
+  publisher = {USENIX Association}
+}</pre></details>
+        </div>
+        <p class="pub-summary">SeaK hardens the kernel heap by isolating only the object types that matter, and its
+          protections can be turned on or off without rebuilding or rebooting the kernel.</p>
+      </div>
+    </li>
+
+  </ul>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="project">
+    <h3>Froq <span class="tag">arXiv 2026</span></h3>
+    <p>A fault-tolerant machine often waits for its decoder before the next operation can start. Like speculative
+      execution in a CPU, Froq lets the controller start dependent operations on a predicted decoder outcome. A quantum state
+      cannot be copied or checkpointed for rollback, so compiler-assisted recovery contracts track how a misprediction would
+      propagate, and a resource-aware runtime reserves recovery workspace and decides when speculation pays off.
+      <a href="https://arxiv.org/abs/2611.28427">Paper</a> / <a href="https://github.com/a85tract/Froq">Code</a></p>
+  </div>
+  <div class="project">
+    <h3>QubiC 3.0 <span class="tag">in progress</span></h3>
+    <p>The next generation of the QubiC control system at Lawrence Berkeley National Laboratory. I lead its
+      development, starting with instruction streaming from DDR4 and a readout path to DDR4 in the RISC-Q control SoC.</p>
+  </div>
+</section>
+
+<section id="service">
+  <h2>Service</h2>
+  <ul class="plain">
+    <li>Reviewer, IEEE International Conference on Quantum Computing and Engineering (QCE), 2025 and 2026</li>
+    <li>Reviewer, <i>Quantum Science and Technology</i></li>
+    <li>Reviewer, <i>Integration, the VLSI Journal</i></li>
+  </ul>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <ul class="plain">
+    <li class="row"><span>Ph.D. in Computer Science, University of Colorado Boulder<span class="sub">Advisor: Prof. Yueqi Chen</span></span><span>2024 – present</span></li>
+    <li class="row"><span>B.S. in Computer Science, Nanjing University</span><span>2020 – 2024</span></li>
+    <li class="row"><span>Exchange student, The University of Hong Kong</span><span>Spring 2022</span></li>
+  </ul>
+</section>
+
+<footer>© 2026 Yicheng Guang · Last updated December 2026</footer>
+
+</main>
+</body>
+</html>
