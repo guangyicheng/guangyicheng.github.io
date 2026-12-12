@@ -175,6 +175,12 @@
 <section id="news">
   <h2>News</h2>
   <ul class="news">
+    <li><time datetime="2026-12">Dec 2026</time><span>Two co-authored preprints on qLDPC code construction are on arXiv:
+      <b>P241</b> (<a href="https://arxiv.org/abs/2612.10464">arXiv:2612.10464</a>), a weight-12 [[2892, 970, <i>d</i>]]
+      quasi-cyclic pair-partition code with 32 &le; <i>d</i> &le; 96 holding 970 logical qubits in one block, and
+      <b>paired-frame lifts</b> (<a href="https://arxiv.org/abs/2612.10466">arXiv:2612.10466</a>), using order-23
+      homological torsion to remove a <i>d</i> &le; 11 lift bound and construct a weight-14 [[1771, 759, <i>d</i>]] code
+      (12 &le; <i>d</i> &le; 16).</span></li>
     <li><time datetime="2026-11">Nov 2026</time><span><b>Duet</b>, a neural decoder for logical Clifford circuits with transversal gates, is on
       <a href="https://arxiv.org/abs/2611.31607">arXiv</a>. Paired with the search decoder Tesseract, it fails
       <b>44 times less often than LoMatching</b> at distance 9 on general circuits and <b>0.299 times as often as the neural decoder of the
@@ -212,6 +218,57 @@
 <section id="publications">
   <h2>Publications</h2>
   <ul class="pubs">
+
+    <li class="pub">
+      <span class="badge">arXiv</span>
+      <div>
+        <a class="pub-title" href="https://arxiv.org/abs/2612.10466">Removing a Distance Bound of Lifted qLDPC Codes through Homological Torsion</a>
+        <span class="pub-authors">Yuliang Xiong, <span class="me">Yicheng Guang</span>, Yueqi Chen, Xun Gao</span>
+        <span class="pub-venue">arXiv:2612.10466, 2026</span>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2612.10466">PDF</a>
+          <details><summary>BibTeX</summary><pre>@misc{xiong2026torsion,
+  title         = {Removing a Distance Bound of Lifted qLDPC Codes through Homological Torsion},
+  author        = {Xiong, Yuliang and Guang, Yicheng and Chen, Yueqi and Gao, Xun},
+  year          = {2026},
+  eprint        = {2612.10466},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph}
+}</pre></details>
+        </div>
+        <p class="pub-summary">We introduce paired-frame lifts (PFL) for sparse stabilizer codes and prove that a weight-11
+          logical operator survives every cyclic lift of the 77-qubit PFL77 mother structure with integer-valued labels,
+          bounding the family to <i>d</i> &le; 11. Exploiting order-23 torsion in the pairing complex's integral homology
+          (&#8484;<sup>2</sup> &oplus; &#8484;<sub>23</sub><sup>2</sup>) at degree 23 removes this bound and yields a
+          weight-14 [[1771, 759, <i>d</i>]] qLDPC code with 12 &le; <i>d</i> &le; 16.</p>
+      </div>
+    </li>
+
+    <li class="pub">
+      <span class="badge">arXiv</span>
+      <div>
+        <a class="pub-title" href="https://arxiv.org/abs/2612.10464">A High-Rate qLDPC Code Encoding 970 Logical Qubits</a>
+        <span class="pub-authors">Yuliang Xiong, <span class="me">Yicheng Guang</span>, Yueqi Chen, Xun Gao</span>
+        <span class="pub-venue">arXiv:2612.10464, 2026</span>
+        <div class="pub-links">
+          <a href="https://arxiv.org/pdf/2612.10464">PDF</a>
+          <details><summary>BibTeX</summary><pre>@misc{xiong2026p241,
+  title         = {A High-Rate qLDPC Code Encoding 970 Logical Qubits},
+  author        = {Xiong, Yuliang and Guang, Yicheng and Chen, Yueqi and Gao, Xun},
+  year          = {2026},
+  eprint        = {2612.10464},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph}
+}</pre></details>
+        </div>
+        <p class="pub-summary">P241 is a weight-12 quasi-cyclic pair-partition qLDPC code with parameters [[2892, 970, <i>d</i>]]
+          and symmetry-reduced certified distance 32 &le; <i>d</i> &le; 96. Under circuit-level noise it uses 4,820 physical
+          qubits including measurement ancillas—the fewest among five codes compared—with zero Relay-BP failures across 4,096
+          samples in each of three noise regimes over six cycles (&lt;0.129% at 95% confidence), and under 6.5% data
+          depolarization holds 970 logical qubits at 1.30% task failure with 4.03–8.07&times; fewer data qubits than
+          144- and 288-qubit BB codes.</p>
+      </div>
+    </li>
 
     <li class="pub">
       <span class="badge">arXiv</span>
